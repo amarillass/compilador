@@ -1,107 +1,96 @@
 import ply.lex as lex
 
-
 tokens = (
-    "K_SKU",
-    "K_ALMACEN",
-    "K_NOMBRE",
-    "K_CATEGORIA",
-    "K_EXISTENCIA",
-    "K_UBICACION",
-    "K_PASILLO",
-    "K_ESTANTE",
-    "CADENA",
-    "NUMERO",
+    'K_SKU', 'K_ALMACEN', 'K_NOMBRE', 'K_CATEGORIA',
+    'K_EXISTENCIA', 'K_UBICACION', 'K_PASILLO', 'K_ESTANTE',
+    'CADENA', 'VACIO', 'NUMERO',
+    'CORCHETE_IZQ', 'CORCHETE_DER', 'LLAVE_IZQ', 'LLAVE_DER',
+    'COMA', 'DOS_PUNTOS'
 )
 
-literals = "{}[]:,"
+t_CORCHETE_IZQ = r'\['
+t_CORCHETE_DER = r'\]'
+t_LLAVE_IZQ = r'\{'
+t_LLAVE_DER = r'\}'
+t_COMA = r','
+t_DOS_PUNTOS = r':'
+t_ignore = ' \t\r\n'
 
 
-t_ignore = " \t\r\n"
-
-
-def t_K_UBICACION(token):
-    r'"ubicacion"'
-    token.value = "ubicacion"
-    return token
-
-
-def t_K_EXISTENCIA(token):
-    r'"existencia"'
-    token.value = "existencia"
-    return token
-
-
-def t_K_CATEGORIA(token):
-    r'"categoria"'
-    token.value = "categoria"
-    return token
-
-
-def t_K_ALMACEN(token):
-    r'"almacen"'
-    token.value = "almacen"
-    return token
-
-
-def t_K_PASILLO(token):
-    r'"pasillo"'
-    token.value = "pasillo"
-    return token
-
-
-def t_K_ESTANTE(token):
-    r'"estante"'
-    token.value = "estante"
-    return token
-
-
-def t_K_NOMBRE(token):
-    r'"nombre"'
-    token.value = "nombre"
-    return token
-
-
-def t_K_SKU(token):
+def t_K_SKU(t):
     r'"sku"'
-    token.value = "sku"
-    return token
+    t.value = 'sku'
+    return t
 
 
-def t_CADENA(token):
-    r'"[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ _.-]*"'
-    token.value = token.value[1:-1]
-    return token
+def t_K_ALMACEN(t):
+    r'"almacen"'
+    t.value = 'almacen'
+    return t
 
 
-def t_NUMERO(token):
-    r"[0-9]+"
-    return token
+def t_K_NOMBRE(t):
+    r'"nombre"'
+    t.value = 'nombre'
+    return t
 
 
-def t_error(token):
-    raise SyntaxError(
-        "Carácter no válido en el JSON: {!r} en posición {}".format(
-            token.value[0], token.lexpos
-        )
-    )
+def t_K_CATEGORIA(t):
+    r'"categoria"'
+    t.value = 'categoria'
+    return t
 
 
-def crear_lexer():
-    return lex.lex()
+def t_K_EXISTENCIA(t):
+    r'"existencia"'
+    t.value = 'existencia'
+    return t
 
 
-if __name__ == "__main__":
-    import sys
+def t_K_UBICACION(t):
+    r'"ubicacion"'
+    t.value = 'ubicacion'
+    return t
 
-    nombre_archivo = sys.argv[1] if len(sys.argv) > 1 else "inventario.json"
-    with open(nombre_archivo, "r", encoding="utf-8") as archivo:
-        contenido = archivo.read()
 
-    analizador = crear_lexer()
-    analizador.input(contenido)
-    while True:
-        token = analizador.token()
-        if token is None:
-            break
-        print("{}: {}".format(token.type, token.value))
+def t_K_PASILLO(t):
+    r'"pasillo"'
+    t.value = 'pasillo'
+    return t
+
+
+def t_K_ESTANTE(t):
+    r'"estante"'
+    t.value = 'estante'
+    return t
+
+
+def t_VACIO(t):
+    r'""'
+    return t
+
+
+def t_CADENA(t):
+    r'"[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ _.-]+"'
+    t.value = t.value[1:-1]
+    return t
+
+
+def t_NUMERO(t):
+    r'0|[1-9][0-9]*'
+    return t
+
+
+def t_error(t):
+    raise SyntaxError(f'Carácter no válido: {t.value[0]!r} en posición {t.lexpos}')
+
+
+lexer = lex.lex()
+
+if __name__ == '__main__':
+    with open('inventario.json', 'r', encoding='utf-8') as archivo:
+        entrada = archivo.read()
+
+    lexer.input(entrada)
+    for token in lexer:
+        print(token.type, ':', token.value)

@@ -1,266 +1,220 @@
-import argparse
-from pathlib import Path
-
 import ply.yacc as yacc
+from lexer import tokens, lexer
 
-from lexer import tokens, crear_lexer
 
-
+# Documento y lista de registros.
 def p_documento(p):
-    """documento : '[' registros ']'"""
+    'documento : abre_lista fin_documento'
+    p[0] = (f'inventario[{p[2][0]}]'
+            '{sku,almacen,nombre,categoria,existencia,ubicacion.pasillo,ubicacion.estante}:\n'
+            + p[2][1])
+
+
+def p_fin_documento_uno(p):
+    'fin_documento : registro cierra_lista'
+    p[0] = (1, p[1][0] + '\n', [p[1][1]])
+
+
+def p_fin_documento_varios(p):
+    'fin_documento : registro resto_documento'
+    if p[1][1] is not None and p[1][1] in p[2][2]:
+        raise ValueError(f'Llave compuesta duplicada: {p[1][1]}')
+    p[0] = (1 + p[2][0], p[1][0] + '\n' + p[2][1],
+            [p[1][1]] + p[2][2])
+
+
+def p_resto_documento(p):
+    'resto_documento : coma fin_documento'
     p[0] = p[2]
 
 
-def p_registros_uno(p):
-    """registros : registro"""
-    p[0] = [p[1]]
-
-
-def p_registros_varios(p):
-    """registros : registros ',' registro"""
-    p[1].append(p[3])
-    p[0] = p[1]
-
-
-def p_registro_con_campos(p):
-    """registro : '{' campos '}'"""
-    registro = {
-        "sku": "",
-        "almacen": "",
-        "nombre": "",
-        "categoria": "",
-        "existencia": "",
-        "ubicacion": {"pasillo": "", "estante": ""},
-    }
-    llaves_vistas = set()
-    llaves_ubicacion_vistas = set()
-
-    for llave, valor in p[2]:
-        if llave in llaves_vistas:
-            raise ValueError("La llave {} está duplicada".format(llave))
-        llaves_vistas.add(llave)
-
-        if llave == "ubicacion":
-            for llave_interna, valor_interno in valor:
-                if llave_interna in llaves_ubicacion_vistas:
-                    raise ValueError(
-                        "La llave ubicacion.{} está duplicada".format(llave_interna)
-                    )
-                llaves_ubicacion_vistas.add(llave_interna)
-                registro["ubicacion"][llave_interna] = valor_interno
-        else:
-            registro[llave] = valor
-
-    p[0] = registro
+# Cada registro produce una fila plana y su llave compuesta.
+def p_registro(p):
+    'registro : abre_objeto fin_registro'
+    sku = p[2].get('sku', '""')
+    almacen = p[2].get('almacen', '""')
+    nombre = p[2].get('nombre', '""')
+    categoria = p[2].get('categoria', '""')
+    existencia = p[2].get('existencia', '""')
+    ubicacion = p[2].get('ubicacion', {})
+    pasillo = ubicacion.get('pasillo', '""')
+    estante = ubicacion.get('estante', '""')
+    fila = (sku + ',' + almacen + ',' + nombre + ',' + categoria + ','
+            + existencia + ',' + pasillo + ',' + estante)
+    llave = None
+    if sku != '""' and almacen != '""':
+        llave = (sku, almacen)
+    p[0] = (fila, llave)
 
 
 def p_registro_vacio(p):
-    """registro : '{' '}'"""
-    p[0] = {
-        "sku": "",
-        "almacen": "",
-        "nombre": "",
-        "categoria": "",
-        "existencia": "",
-        "ubicacion": {"pasillo": "", "estante": ""},
-    }
+    'registro : abre_objeto cierra_objeto'
+    p[0] = ('"","","","","","",""', None)
 
 
-def p_campos_uno(p):
-    """campos : campo"""
-    p[0] = [p[1]]
+def p_fin_registro_uno(p):
+    'fin_registro : campo cierra_objeto'
+    p[0] = {p[1][0]: p[1][1]}
 
 
-def p_campos_varios(p):
-    """campos : campos ',' campo"""
-    p[1].append(p[3])
-    p[0] = p[1]
+def p_fin_registro_varios(p):
+    'fin_registro : campo resto_campos'
+    if p[1][0] in p[2]:
+        raise ValueError(f'Llave duplicada: {p[1][0]}')
+    p[0] = p[2]
+    p[0][p[1][0]] = p[1][1]
 
 
+def p_resto_campos(p):
+    'resto_campos : coma fin_registro'
+    p[0] = p[2]
+
+
+# Campos permitidos del inventario.
 def p_campo_sku(p):
-    """campo : K_SKU ':' texto"""
-    p[0] = ("sku", p[3])
+    'campo : clave_sku texto'
+    p[0] = (p[1], p[2])
 
 
 def p_campo_almacen(p):
-    """campo : K_ALMACEN ':' texto"""
-    p[0] = ("almacen", p[3])
+    'campo : clave_almacen texto'
+    p[0] = (p[1], p[2])
 
 
 def p_campo_nombre(p):
-    """campo : K_NOMBRE ':' texto"""
-    p[0] = ("nombre", p[3])
+    'campo : clave_nombre texto'
+    p[0] = (p[1], p[2])
 
 
 def p_campo_categoria(p):
-    """campo : K_CATEGORIA ':' texto"""
-    p[0] = ("categoria", p[3])
+    'campo : clave_categoria texto'
+    p[0] = (p[1], p[2])
 
 
 def p_campo_existencia(p):
-    """campo : K_EXISTENCIA ':' cantidad"""
-    p[0] = ("existencia", p[3])
+    'campo : clave_existencia cantidad'
+    p[0] = (p[1], p[2])
 
 
 def p_campo_ubicacion(p):
-    """campo : K_UBICACION ':' objeto_ubicacion"""
-    p[0] = ("ubicacion", p[3])
+    'campo : clave_ubicacion objeto_ubicacion'
+    p[0] = (p[1], p[2])
 
 
-def p_objeto_ubicacion_campos(p):
-    """objeto_ubicacion : '{' campos_ubicacion '}'"""
+def p_campo_ubicacion_vacia(p):
+    'campo : clave_ubicacion vacio'
+    p[0] = (p[1], {})
+
+
+# Objeto anidado de ubicación.
+def p_objeto_ubicacion(p):
+    'objeto_ubicacion : abre_objeto fin_ubicacion'
     p[0] = p[2]
 
 
 def p_objeto_ubicacion_vacio(p):
-    """objeto_ubicacion : '{' '}'"""
-    p[0] = []
+    'objeto_ubicacion : abre_objeto cierra_objeto'
+    p[0] = {}
 
 
-def p_campos_ubicacion_uno(p):
-    """campos_ubicacion : campo_ubicacion"""
-    p[0] = [p[1]]
+def p_fin_ubicacion_uno(p):
+    'fin_ubicacion : campo_ubicacion cierra_objeto'
+    p[0] = {p[1][0]: p[1][1]}
 
 
-def p_campos_ubicacion_varios(p):
-    """campos_ubicacion : campos_ubicacion ',' campo_ubicacion"""
-    p[1].append(p[3])
-    p[0] = p[1]
+def p_fin_ubicacion_varios(p):
+    'fin_ubicacion : campo_ubicacion resto_ubicacion'
+    if p[1][0] in p[2]:
+        raise ValueError(f'Llave duplicada en ubicación: {p[1][0]}')
+    p[0] = p[2]
+    p[0][p[1][0]] = p[1][1]
+
+
+def p_resto_ubicacion(p):
+    'resto_ubicacion : coma fin_ubicacion'
+    p[0] = p[2]
 
 
 def p_campo_pasillo(p):
-    """campo_ubicacion : K_PASILLO ':' texto"""
-    p[0] = ("pasillo", p[3])
+    'campo_ubicacion : clave_pasillo texto'
+    p[0] = (p[1], p[2])
 
 
 def p_campo_estante(p):
-    """campo_ubicacion : K_ESTANTE ':' texto"""
-    p[0] = ("estante", p[3])
+    'campo_ubicacion : clave_estante texto'
+    p[0] = (p[1], p[2])
 
 
-def p_texto_cadena(p):
-    """texto : CADENA"""
+# Cada clave se une con los dos puntos.
+def p_claves(p):
+    '''clave_sku : k_sku dos_puntos
+       clave_almacen : k_almacen dos_puntos
+       clave_nombre : k_nombre dos_puntos
+       clave_categoria : k_categoria dos_puntos
+       clave_existencia : k_existencia dos_puntos
+       clave_ubicacion : k_ubicacion dos_puntos
+       clave_pasillo : k_pasillo dos_puntos
+       clave_estante : k_estante dos_puntos'''
     p[0] = p[1]
 
 
-def p_texto_llave(p):
-    """texto : K_SKU
+# Variables que representan un solo terminal.
+def p_terminales(p):
+    '''abre_lista : CORCHETE_IZQ
+       cierra_lista : CORCHETE_DER
+       abre_objeto : LLAVE_IZQ
+       cierra_objeto : LLAVE_DER
+       coma : COMA
+       dos_puntos : DOS_PUNTOS
+       k_sku : K_SKU
+       k_almacen : K_ALMACEN
+       k_nombre : K_NOMBRE
+       k_categoria : K_CATEGORIA
+       k_existencia : K_EXISTENCIA
+       k_ubicacion : K_UBICACION
+       k_pasillo : K_PASILLO
+       k_estante : K_ESTANTE
+       vacio : VACIO'''
+    p[0] = p[1]
+
+
+# Una palabra que coincide con una clave también puede ser un valor de texto.
+def p_texto(p):
+    '''texto : CADENA
+             | VACIO
+             | K_SKU
              | K_ALMACEN
              | K_NOMBRE
              | K_CATEGORIA
              | K_EXISTENCIA
              | K_UBICACION
              | K_PASILLO
-             | K_ESTANTE"""
+             | K_ESTANTE'''
     p[0] = p[1]
 
 
-def p_cantidad_numero(p):
-    """cantidad : NUMERO"""
+def p_cantidad(p):
+    '''cantidad : NUMERO
+                | VACIO'''
     p[0] = p[1]
 
 
-def p_cantidad_vacia(p):
-    """cantidad : CADENA"""
-    p[0] = p[1]
+def p_error(p):
+    if p is None:
+        raise SyntaxError('El JSON terminó antes de completar la estructura')
+    raise SyntaxError(f'Token inesperado: {p.type} ({p.value!r}) en posición {p.lexpos}')
 
 
-def p_error(token):
-    if token is None:
-        raise SyntaxError("El JSON terminó antes de completar la estructura")
-    raise SyntaxError(
-        "Token inesperado {} ({!r}) en línea {}".format(
-            token.type, token.value, token.lineno
-        )
-    )
+parser = yacc.yacc(start='documento', write_tables=False, debug=False)
 
+if __name__ == '__main__':
+    with open('inventario.json', 'r', encoding='utf-8') as archivo:
+        entrada = archivo.read()
 
-def crear_parser():
-    return yacc.yacc(start="documento", write_tables=False, debug=False)
+    resultado = parser.parse(entrada, lexer=lexer)
 
-
-def celda(valor):
-    if valor == "":
-        return '""'
-    return str(valor)
-
-
-def convertir_a_toon(registros):
-    columnas = (
-        "sku",
-        "almacen",
-        "nombre",
-        "categoria",
-        "existencia",
-        "ubicacion.pasillo",
-        "ubicacion.estante",
-    )
-    lineas = [
-        "inventario[{}]{{{}}}:".format(len(registros), ",".join(columnas))
-    ]
-
-    for registro in registros:
-        valores = (
-            registro["sku"],
-            registro["almacen"],
-            registro["nombre"],
-            registro["categoria"],
-            registro["existencia"],
-            registro["ubicacion"]["pasillo"],
-            registro["ubicacion"]["estante"],
-        )
-        lineas.append(",".join(celda(valor) for valor in valores))
-
-    return "\n".join(lineas) + "\n"
-
-
-def main():
-    carpeta = Path(__file__).resolve().parent
-    argumentos = argparse.ArgumentParser(
-        description="Valida el JSON de inventario y genera su formato plano."
-    )
-    argumentos.add_argument(
-        "entrada",
-        nargs="?",
-        default=str(carpeta / "inventario.json"),
-        help="archivo JSON a procesar",
-    )
-    argumentos.add_argument(
-        "-o",
-        "--salida",
-        default=str(carpeta / "salida.txt"),
-        help="archivo TXT de salida",
-    )
-    opciones = argumentos.parse_args()
-
-    with open(opciones.entrada, "r", encoding="utf-8") as archivo:
-        contenido = archivo.read()
-
-    registros = crear_parser().parse(contenido, lexer=crear_lexer())
-    if registros is None:
-        raise ValueError("No se pudo analizar el archivo de entrada")
-
-    llaves_compuestas = set()
-    for registro in registros:
-        sku = registro["sku"]
-        almacen = registro["almacen"]
-        if sku != "" and almacen != "":
-            llave_compuesta = (sku, almacen)
-            if llave_compuesta in llaves_compuestas:
-                raise ValueError(
-                    "Llave compuesta duplicada: sku={}, almacen={}".format(
-                        sku, almacen
-                    )
-                )
-            llaves_compuestas.add(llave_compuesta)
-
-    resultado = convertir_a_toon(registros)
-    with open(opciones.salida, "w", encoding="utf-8", newline="\n") as archivo:
+    with open('salida.txt', 'w', encoding='utf-8') as archivo:
         archivo.write(resultado)
 
-    print("JSON válido: {} registros procesados.".format(len(registros)))
-    print("Salida generada en: {}".format(opciones.salida))
-
-
-if __name__ == "__main__":
-    main()
+    print('JSON válido. Salida generada en salida.txt')
+    print(resultado)
