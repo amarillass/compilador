@@ -1,0 +1,21 @@
+inventario[20]{sku,almacen,nombre,categoria,existencia,ubicacion.pasillo,ubicacion.estante}:
+LAP-1001,GDL-01,Laptop 14 pulgadas,Computo,12,A-01,E-03
+MON-2001,GDL-01,Monitor 24 pulgadas,Pantallas,8,A-02,E-01
+TEC-3001,MTY-02,Teclado mecanico,Perifericos,25,B-01,E-02
+MOU-4001,MTY-02,Mouse inalambrico,Perifericos,31,B-02,E-04
+AUD-5001,CDMX-03,Audifonos USB,Audio,16,C-01,E-01
+CAM-6001,CDMX-03,Camara web HD,Video,9,C-02,E-03
+CAB-7001,GDL-01,Cable HDMI 2 metros,"",40,D-01,E-02
+ADA-8001,MTY-02,Adaptador USB-C,Accesorios,14,D-02,E-01
+SSD-9001,CDMX-03,Unidad SSD 1 TB,Almacenamiento,7,E-01,E-05
+MEM-1002,GDL-01,Memoria RAM 16 GB,Componentes,19,E-02,E-02
+IMP-1101,MTY-02,Impresora laser,Impresion,5,F-01,E-04
+TON-1201,CDMX-03,Cartucho toner negro,"",22,F-02,E-01
+ROU-1301,GDL-01,Router doble banda,Redes,11,G-01,""
+SWI-1401,MTY-02,Switch 8 puertos,Redes,6,G-02,E-03
+MIC-1501,CDMX-03,Microfono condensador,Audio,4,H-01,E-02
+TAB-1601,GDL-01,Tableta grafica,Diseno,3,H-02,E-01
+BAT-1701,MTY-02,Bateria externa,Energia,27,I-01,E-04
+PRO-1801,CDMX-03,Proyector portatil,Video,2,I-02,E-02
+ESC-1901,GDL-01,Escaner documentos,Oficina,10,J-01,E-03
+DOC-2002,MTY-02,Base enfriadora,Accesorios,13,J-02,E-01

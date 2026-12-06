@@ -1,0 +1,161 @@
+[
+  {
+    "sku": "LAP-1001",
+    "almacen": "GDL-01",
+    "nombre": "Laptop 14 pulgadas",
+    "categoria": "Computo",
+    "existencia": 12,
+    "ubicacion": {"pasillo": "A-01", "estante": "E-03"}
+  },
+  {
+    "sku": "MON-2001",
+    "almacen": "GDL-01",
+    "nombre": "Monitor 24 pulgadas",
+    "categoria": "Pantallas",
+    "existencia": 8,
+    "ubicacion": {"pasillo": "A-02", "estante": "E-01"}
+  },
+  {
+    "sku": "TEC-3001",
+    "almacen": "MTY-02",
+    "nombre": "Teclado mecanico",
+    "categoria": "Perifericos",
+    "existencia": 25,
+    "ubicacion": {"pasillo": "B-01", "estante": "E-02"}
+  },
+  {
+    "sku": "MOU-4001",
+    "almacen": "MTY-02",
+    "nombre": "Mouse inalambrico",
+    "categoria": "Perifericos",
+    "existencia": 31,
+    "ubicacion": {"pasillo": "B-02", "estante": "E-04"}
+  },
+  {
+    "sku": "AUD-5001",
+    "almacen": "CDMX-03",
+    "nombre": "Audifonos USB",
+    "categoria": "Audio",
+    "existencia": 16,
+    "ubicacion": {"pasillo": "C-01", "estante": "E-01"}
+  },
+  {
+    "sku": "CAM-6001",
+    "almacen": "CDMX-03",
+    "nombre": "Camara web HD",
+    "categoria": "Video",
+    "existencia": 9,
+    "ubicacion": {"pasillo": "C-02", "estante": "E-03"}
+  },
+  {
+    "sku": "CAB-7001",
+    "almacen": "GDL-01",
+    "nombre": "Cable HDMI 2 metros",
+    "categoria": "",
+    "existencia": 40,
+    "ubicacion": {"pasillo": "D-01", "estante": "E-02"}
+  },
+  {
+    "sku": "ADA-8001",
+    "almacen": "MTY-02",
+    "nombre": "Adaptador USB-C",
+    "categoria": "Accesorios",
+    "existencia": 14,
+    "ubicacion": {"pasillo": "D-02", "estante": "E-01"}
+  },
+  {
+    "sku": "SSD-9001",
+    "almacen": "CDMX-03",
+    "nombre": "Unidad SSD 1 TB",
+    "categoria": "Almacenamiento",
+    "existencia": 7,
+    "ubicacion": {"pasillo": "E-01", "estante": "E-05"}
+  },
+  {
+    "sku": "MEM-1002",
+    "almacen": "GDL-01",
+    "nombre": "Memoria RAM 16 GB",
+    "categoria": "Componentes",
+    "existencia": 19,
+    "ubicacion": {"pasillo": "E-02", "estante": "E-02"}
+  },
+  {
+    "sku": "IMP-1101",
+    "almacen": "MTY-02",
+    "nombre": "Impresora laser",
+    "categoria": "Impresion",
+    "existencia": 5,
+    "ubicacion": {"pasillo": "F-01", "estante": "E-04"}
+  },
+  {
+    "sku": "TON-1201",
+    "almacen": "CDMX-03",
+    "nombre": "Cartucho toner negro",
+    "existencia": 22,
+    "ubicacion": {"pasillo": "F-02", "estante": "E-01"}
+  },
+  {
+    "sku": "ROU-1301",
+    "almacen": "GDL-01",
+    "nombre": "Router doble banda",
+    "categoria": "Redes",
+    "existencia": 11,
+    "ubicacion": {"pasillo": "G-01", "estante": ""}
+  },
+  {
+    "sku": "SWI-1401",
+    "almacen": "MTY-02",
+    "nombre": "Switch 8 puertos",
+    "categoria": "Redes",
+    "existencia": 6,
+    "ubicacion": {"pasillo": "G-02", "estante": "E-03"}
+  },
+  {
+    "sku": "MIC-1501",
+    "almacen": "CDMX-03",
+    "nombre": "Microfono condensador",
+    "categoria": "Audio",
+    "existencia": 4,
+    "ubicacion": {"pasillo": "H-01", "estante": "E-02"}
+  },
+  {
+    "sku": "TAB-1601",
+    "almacen": "GDL-01",
+    "nombre": "Tableta grafica",
+    "categoria": "Diseno",
+    "existencia": 3,
+    "ubicacion": {"pasillo": "H-02", "estante": "E-01"}
+  },
+  {
+    "sku": "BAT-1701",
+    "almacen": "MTY-02",
+    "nombre": "Bateria externa",
+    "categoria": "Energia",
+    "existencia": 27,
+    "ubicacion": {"pasillo": "I-01", "estante": "E-04"}
+  },
+  {
+    "sku": "PRO-1801",
+    "almacen": "CDMX-03",
+    "nombre": "Proyector portatil",
+    "categoria": "Video",
+    "existencia": 2,
+    "ubicacion": {"pasillo": "I-02", "estante": "E-02"}
+  },
+  {
+    "sku": "ESC-1901",
+    "almacen": "GDL-01",
+    "nombre": "Escaner documentos",
+    "categoria": "Oficina",
+    "existencia": 10,
+    "ubicacion": {"pasillo": "J-01", "estante": "E-03"}
+  },
+  {
+    "sku": "DOC-2002",
+    "almacen": "MTY-02",
+    "nombre": "Base enfriadora",
+    "categoria": "Accesorios",
+    "existencia": 13,
+    "ubicacion": {"pasillo": "J-02", "estante": "E-01"}
+  }
+]
