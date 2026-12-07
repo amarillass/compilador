@@ -157,5 +157,125 @@
     "categoria": "Accesorios",
     "existencia": 13,
     "ubicacion": {"pasillo": "J-02", "estante": "E-01"}
+  },
+  {
+    "sku": "LAP-1001",
+    "almacen": "MTY-02",
+    "nombre": "Laptop 14 pulgadas",
+    "categoria": "Computo",
+    "existencia": 5,
+    "ubicacion": {"pasillo": "K-01", "estante": "E-02"}
+  },
+  {
+    "sku": "MON-2001",
+    "almacen": "CDMX-03",
+    "nombre": "Monitor 24 pulgadas",
+    "categoria": "Pantallas",
+    "existencia": 4,
+    "ubicacion": {"pasillo": "K-02", "estante": "E-04"}
+  },
+  {
+    "sku": "HDD-2101",
+    "almacen": "GDL-01",
+    "nombre": "Disco duro 2 TB",
+    "categoria": "Almacenamiento",
+    "existencia": 0,
+    "ubicacion": {"pasillo": "L-01", "estante": "E-01"}
+  },
+  {
+    "sku": "GPU-2201",
+    "almacen": "MTY-02",
+    "nombre": "Tarjeta grafica RTX",
+    "categoria": "Componentes",
+    "existencia": 3,
+    "ubicacion": {"pasillo": "L-02", "estante": "E-03"}
+  },
+  {
+    "sku": "CPU-2301",
+    "almacen": "CDMX-03",
+    "nombre": "Procesador 8 nucleos",
+    "categoria": "Componentes",
+    "existencia": 9,
+    "ubicacion": {"pasillo": "M-01", "estante": "E-05"}
+  },
+  {
+    "sku": "MOT-2401",
+    "almacen": "GDL-01",
+    "nombre": "Tarjeta madre ATX",
+    "categoria": "Componentes",
+    "existencia": 6,
+    "ubicacion": {}
+  },
+  {
+    "sku": "FUE-2501",
+    "almacen": "MTY-02",
+    "nombre": "Fuente de poder 750W",
+    "categoria": "Energia",
+    "existencia": 11,
+    "ubicacion": ""
+  },
+  {
+    "sku": "GAB-2601",
+    "almacen": "CDMX-03",
+    "nombre": "Gabinete media torre",
+    "categoria": "Componentes",
+    "existencia": 8,
+    "ubicacion": {"pasillo": "M-02", "estante": "E-02"}
+  },
+  {
+    "sku": "VEN-2701",
+    "almacen": "GDL-01",
+    "nombre": "Ventilador RGB 120mm",
+    "categoria": "Accesorios",
+    "existencia": 24,
+    "ubicacion": {"pasillo": "N-01", "estante": "E-01"}
+  },
+  {
+    "sku": "REG-2801",
+    "almacen": "MTY-02",
+    "nombre": "Regulador de voltaje",
+    "categoria": "Energia",
+    "existencia": 15,
+    "ubicacion": {"pasillo": "N-02", "estante": "E-04"}
+  },
+  {
+    "sku": "NOB-2901",
+    "almacen": "CDMX-03",
+    "nombre": "No break 1000VA",
+    "categoria": "Energia",
+    "existencia": 7,
+    "ubicacion": {"pasillo": "O-01", "estante": "E-03"}
+  },
+  {
+    "sku": "BOC-3001",
+    "almacen": "GDL-01",
+    "nombre": "Bocinas estereo",
+    "categoria": "Audio",
+    "existencia": 18,
+    "ubicacion": {"pasillo": "O-02", "estante": "E-02"}
+  },
+  {
+    "sku": "TAR-3101",
+    "almacen": "MTY-02",
+    "nombre": "Tarjeta de red WiFi",
+    "categoria": "Redes",
+    "existencia": 13,
+    "ubicacion": {"pasillo": "P-01", "estante": "E-01"}
+  },
+  {
+    "sku": "SOP-3201",
+    "almacen": "CDMX-03",
+    "nombre": "Soporte para monitor",
+    "categoria": "Oficina",
+    "existencia": 21,
+    "ubicacion": {"pasillo": "P-02", "estante": "E-05"}
+  },
+  {
+    "sku": "CAR-3301",
+    "almacen": "GDL-01",
+    "nombre": "Cargador universal 65W",
+    "categoria": "Accesorios",
+    "existencia": 16,
+    "ubicacion": {"pasillo": "Q-01", "estante": "E-03"}
   }
 ]

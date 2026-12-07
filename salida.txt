@@ -1,4 +1,4 @@
-inventario[20]{sku,almacen,nombre,categoria,existencia,ubicacion.pasillo,ubicacion.estante}:
+inventario[35]{sku,almacen,nombre,categoria,existencia,ubicacion.pasillo,ubicacion.estante}:
 LAP-1001,GDL-01,Laptop 14 pulgadas,Computo,12,A-01,E-03
 MON-2001,GDL-01,Monitor 24 pulgadas,Pantallas,8,A-02,E-01
 TEC-3001,MTY-02,Teclado mecanico,Perifericos,25,B-01,E-02
@@ -19,3 +19,18 @@ BAT-1701,MTY-02,Bateria externa,Energia,27,I-01,E-04
 PRO-1801,CDMX-03,Proyector portatil,Video,2,I-02,E-02
 ESC-1901,GDL-01,Escaner documentos,Oficina,10,J-01,E-03
 DOC-2002,MTY-02,Base enfriadora,Accesorios,13,J-02,E-01
+LAP-1001,MTY-02,Laptop 14 pulgadas,Computo,5,K-01,E-02
+MON-2001,CDMX-03,Monitor 24 pulgadas,Pantallas,4,K-02,E-04
+HDD-2101,GDL-01,Disco duro 2 TB,Almacenamiento,0,L-01,E-01
+GPU-2201,MTY-02,Tarjeta grafica RTX,Componentes,3,L-02,E-03
+CPU-2301,CDMX-03,Procesador 8 nucleos,Componentes,9,M-01,E-05
+MOT-2401,GDL-01,Tarjeta madre ATX,Componentes,6,"",""
+FUE-2501,MTY-02,Fuente de poder 750W,Energia,11,"",""
+GAB-2601,CDMX-03,Gabinete media torre,Componentes,8,M-02,E-02
+VEN-2701,GDL-01,Ventilador RGB 120mm,Accesorios,24,N-01,E-01
+REG-2801,MTY-02,Regulador de voltaje,Energia,15,N-02,E-04
+NOB-2901,CDMX-03,No break 1000VA,Energia,7,O-01,E-03
+BOC-3001,GDL-01,Bocinas estereo,Audio,18,O-02,E-02
+TAR-3101,MTY-02,Tarjeta de red WiFi,Redes,13,P-01,E-01
+SOP-3201,CDMX-03,Soporte para monitor,Oficina,21,P-02,E-05
+CAR-3301,GDL-01,Cargador universal 65W,Accesorios,16,Q-01,E-03
